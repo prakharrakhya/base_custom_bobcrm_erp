@@ -1,0 +1,124 @@
+{% extends "templates/web.html" %}
+
+{% block title %}BobCRM - Your CRM Solution{% endblock %}
+
+{% block page_content %}
+<div class="bobcrm-landing">
+	<div class="container">
+		<div class="row justify-content-center">
+			<div class="col-md-8 text-center">
+				<div class="bobcrm-hero py-5">
+					<h1 class="display-4 mb-4">
+						<span style="color: #5e64ff;">Bob</span>CRM
+					</h1>
+					<p class="lead text-muted mb-4">
+						Your complete CRM solution for managing leads, deals, and customer relationships.
+					</p>
+					{% if frappe.session.user == "Guest" %}
+						<a href="/login" class="btn btn-primary btn-lg">
+							Login to Continue
+						</a>
+					{% else %}
+						<a href="/app/bobcrm" class="btn btn-primary btn-lg">
+							Go to Dashboard
+						</a>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+
+		{% if frappe.session.user != "Guest" %}
+		<div class="row mt-5">
+			<div class="col-md-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body text-center">
+						<div class="mb-3">
+							<svg class="icon icon-xl" style="width: 48px; height: 48px; color: #5e64ff;">
+								<use href="#icon-user"></use>
+							</svg>
+						</div>
+						<h5 class="card-title">Manage Leads</h5>
+						<p class="card-text text-muted">
+							Track and nurture your leads from first contact to conversion.
+						</p>
+						<a href="/app/crm-lead" class="btn btn-outline-primary">
+							View Leads
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body text-center">
+						<div class="mb-3">
+							<svg class="icon icon-xl" style="width: 48px; height: 48px; color: #28a745;">
+								<use href="#icon-file"></use>
+							</svg>
+						</div>
+						<h5 class="card-title">Track Deals</h5>
+						<p class="card-text text-muted">
+							Monitor your sales pipeline and close more deals.
+						</p>
+						<a href="/app/crm-deal" class="btn btn-outline-success">
+							View Deals
+						</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body text-center">
+						<div class="mb-3">
+							<svg class="icon icon-xl" style="width: 48px; height: 48px; color: #ffc107;">
+								<use href="#icon-calendar"></use>
+							</svg>
+						</div>
+						<h5 class="card-title">Log Activities</h5>
+						<p class="card-text text-muted">
+							Keep track of all your customer interactions and follow-ups.
+						</p>
+						<a href="/app/crm-activity" class="btn btn-outline-warning">
+							View Activities
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		{% endif %}
+	</div>
+</div>
+
+<style>
+	.bobcrm-landing {
+		min-height: 80vh;
+		padding: 2rem 0;
+	}
+	.bobcrm-hero {
+		padding: 4rem 0;
+	}
+	.card {
+		border: none;
+		border-radius: 12px;
+		transition: transform 0.2s ease-in-out;
+	}
+	.card:hover {
+		transform: translateY(-5px);
+	}
+	.btn-primary {
+		background-color: #5e64ff;
+		border-color: #5e64ff;
+	}
+	.btn-primary:hover {
+		background-color: #4a50e6;
+		border-color: #4a50e6;
+	}
+	.btn-outline-primary {
+		color: #5e64ff;
+		border-color: #5e64ff;
+	}
+	.btn-outline-primary:hover {
+		background-color: #5e64ff;
+		border-color: #5e64ff;
+	}
+</style>
+{% endblock %}

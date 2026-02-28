@@ -1,0 +1,17 @@
+/* BobCRM - Basic Styles */
+
+/* Make BobCRM workspace prominent */
+.workspace-sidebar-item[data-page="BobCRM"] {
+	background-color: rgba(94, 100, 255, 0.1);
+	border-radius: 8px;
+}
+
+.workspace-sidebar-item[data-page="BobCRM"] .sidebar-item-icon {
+	color: #5e64ff;
+}
+
+/* Better card hover effects */
+.frappe-card:hover {
+	box-shadow: 0 4px 12px rgba(94, 100, 255, 0.15);
+	transition: box-shadow 0.3s ease;
+}
